@@ -374,10 +374,6 @@
     *,*::before,*::after{animation:none !important;transition:none !important}
   }
 </style>
- <script type="module">
-  import { inject } from "https://cdn.jsdelivr.net/npm/@vercel/analytics/+esm";
-  inject();
-</script>
 </head>
 <body>
 <div class="wrap">
@@ -479,8 +475,28 @@
       <button id="exportCodeBtn" class="sbtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M9 9h10v10H9z"/><path d="M5 15V5h10"/></svg>Export code</button>
       <button id="importCodeBtn" class="sbtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>Import code</button>
     </div>
+    <style>
+      .infowrap{position:relative;display:inline-flex;align-items:center;margin-left:6px;vertical-align:middle}
+      .infobtn{
+        width:18px;height:18px;padding:0;border-radius:50%;border:var(--bw-s) solid var(--edge);
+        background:var(--panel);color:var(--ink);font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;
+        line-height:1;cursor:pointer;text-transform:none;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center;
+      }
+      .infobtn:hover,.infobtn:focus-visible{background:var(--pop);color:#0d0d0d}
+      .infotip{
+        position:absolute;left:-6px;bottom:calc(100% + 8px);width:250px;max-width:calc(100vw - 40px);z-index:60;
+        background:var(--panel);color:var(--ink);border:var(--bw-s) solid var(--edge);border-radius:12px;
+        box-shadow:4px 4px 0 var(--shadow);padding:10px 12px;font-size:12px;font-weight:500;line-height:1.5;
+        text-transform:none;letter-spacing:0;opacity:0;visibility:hidden;transform:translateY(4px);
+        transition:opacity .15s ease,transform .15s ease,visibility .15s;pointer-events:none;
+      }
+      .infowrap:hover .infotip,.infowrap:focus-within .infotip{opacity:1;visibility:visible;transform:none}
+    </style>
     <div class="codefield">
-      <span>Code</span>
+      <span>Code <span class="infowrap">
+        <button type="button" class="infobtn" aria-label="About matching codes" aria-describedby="codeTip">i</button>
+        <span class="infotip" id="codeTip" role="tooltip">The probability of randomly matching the exact same tuning is approximately 1 in 1.29 × 10⁵³⁷.<br><br>That's not a needle in a haystack. That's finding the exact same needle in every haystack in the observable universe.</span>
+      </span></span>
       <input id="codeInp" class="txt mono" type="text" placeholder="AMN-…" autocomplete="off" spellcheck="false">
     </div>
     <p class="sharestatus" id="shareStatus">Export packs the current beat into a code you can send to friends. Paste a code and press Import to load it.</p>
